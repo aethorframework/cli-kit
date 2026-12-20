@@ -33,7 +33,8 @@ module AethorKit
       # The status column of +say_status+, written here because Thor's takes only its named colors and
       # prints any other in green.
       def status(label, text, color)
-        shell.say("#{shell.set_color(label.to_s.rjust(STATUS_WIDTH), color, :bold)}  #{text}\n")
+        word = shell.set_color(label.to_s.rjust(STATUS_WIDTH), color, :bold)
+        shell.say("#{word}  #{TextWrap.hanging(text, width: columns, indent: INDENT)}\n")
       end
 
       # Writes +text+ after +lead+, at +indent+; the lines it wraps onto line up after +lead+.

@@ -8,6 +8,16 @@ RSpec.describe AethorKit::Report::Writer do
   let(:shell) { RecordingShell.new }
 
   describe "#status" do
+    it "wraps a long message under itself, not under the status word" do
+      writer.status(:warn, "one two three four five six seven eight nine ten", :yellow)
+      expect(shell.lines).to eq(["        warn  one two three four five\n              six seven eight nine ten"])
+    end
+
+    it "keeps the line breaks of the message" do
+      writer.status(:warn, "one\ntwo", :yellow)
+      expect(shell.lines).to eq(["        warn  one\n              two"])
+    end
+
     it "colors the status word with any color, not only the ones Thor names" do
       color_shell = Thor::Shell::Color.new
       allow(color_shell).to receive_messages(can_display_colors?: true, say: nil)
