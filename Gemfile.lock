@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    aethor-cli-kit (0.1.1)
+    aethor-cli-kit (0.1.2)
       tty-spinner (~> 0.9)
 
 GEM
@@ -68,7 +68,7 @@ GEM
       rainbow (~> 3.0)
       rexml (~> 3.1)
     regexp_parser (2.13.4)
-    rexml (3.4.8)
+    rexml (3.4.9)
     rspec (3.13.2)
       rspec-core (~> 3.13.0)
       rspec-expectations (~> 3.13.0)
@@ -138,19 +138,19 @@ PLATFORMS
 
 DEPENDENCIES
   aethor-cli-kit!
-  lefthook
-  rake
-  reek
-  rspec
-  rubocop-performance
-  rubocop-rake
-  rubocop-rspec
-  rubocop-shopify
-  rubocop-thread_safety
-  thor
+  lefthook (~> 2.3)
+  rake (~> 13.4)
+  reek (~> 6.6)
+  rspec (~> 3.13)
+  rubocop-performance (~> 1.27)
+  rubocop-rake (~> 0.7)
+  rubocop-rspec (~> 3.11)
+  rubocop-shopify (~> 3.1)
+  rubocop-thread_safety (~> 0.8)
+  thor (~> 1.5)
 
 CHECKSUMS
-  aethor-cli-kit (0.1.1)
+  aethor-cli-kit (0.1.2)
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   bigdecimal (4.1.4) sha256=786b23cdc1f7d300c68400d618781cf8c812a5eceb657e7792774569a8cae593
   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
@@ -183,7 +183,7 @@ CHECKSUMS
   rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
   reek (6.6.0) sha256=5e55592c98adc7d4f6815d69e8783b6eab00797d3fdcbd0327c876ec3893c2fd
   regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
-  rexml (3.4.8) sha256=bea035564803d2b68ec88d389c0adfc04f425ce1367b10e50b6eda70622ad5ee
+  rexml (3.4.9) sha256=a4417c2a090afb34312101e2af84cadd00f107ac8871d887175b362e80026162
   rspec (3.13.2) sha256=206284a08ad798e61f86d7ca3e376718d52c0bc944626b2349266f239f820587
   rspec-core (3.13.7) sha256=c64ff16d9788119805cbc6a3f4b6d87cc22417c2d25976a3330de136896b5469
   rspec-expectations (3.13.6) sha256=bf538ca6d367ff5b0d85a87fdb5c0c6038f2cd1308a0eeba07476caa02d22f35

@@ -32,6 +32,11 @@ RSpec.describe AethorKit::TextWrap do
       expect(lines.map(&:size)).to all(be <= 20)
     end
 
+    it "leaves the text as it is when there is no width to wrap to" do
+      text = "one   two\tthree  \n  - four   five  "
+      expect(hang(text, width: Float::INFINITY)).to eq("one   two\tthree  \n      - four   five  ")
+    end
+
     it "keeps the line break the text ends with" do
       expect(hang("one\n")).to eq("one\n")
     end

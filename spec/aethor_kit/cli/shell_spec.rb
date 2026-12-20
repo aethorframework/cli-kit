@@ -54,15 +54,25 @@ RSpec.describe AethorKit::Cli::Shell do
   describe "#say_status" do
     let(:colors) { false }
     let(:message) { "one two three four five six seven eight nine ten" }
+    let(:terminal) { true }
 
     before do
       allow(Thor::Shell::Terminal).to receive(:terminal_width).and_return(40)
+      allow(shell.stdout).to receive(:tty?).and_return(terminal)
       shell.say_status(:warn, message, :yellow)
     end
 
     it "wraps a message longer than the terminal under itself, in the message column" do
       expect(shell.stdout.string)
         .to eq("        warn  one two three four five\n              six seven eight nine ten\n")
+    end
+
+    context "when it writes into a pipe or a file" do
+      let(:terminal) { false }
+
+      it "keeps the message whole" do
+        expect(shell.stdout.string).to eq("        warn  #{message}\n")
+      end
     end
   end
 end

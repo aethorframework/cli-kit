@@ -13,15 +13,15 @@ module AethorKit
       # The width of the status column of Thor's +say_status+.
       STATUS_WIDTH = 12
 
-      # A status message longer than the terminal wraps under itself, not under the status word: Thor puts
+      # On a terminal, a status message longer than it wraps under itself, not under the status word: Thor puts
       # the lines after the first in the message column, this only breaks them to the room that column leaves.
+      # Into a pipe or a file the message stays whole.
       #
       # @param status [String, Symbol]
       # @param message [String]
       # @param _rest [Array] Thor's +log_status+: false prints nothing, a color name colors the status
       # @return [void]
       def say_status(status, message, *)
-        room = Thor::Shell::Terminal.terminal_width - STATUS_WIDTH - (2 * (padding + 1))
         super(status, TextWrap.hanging(message, width: room, indent: ""), *)
       end
 
@@ -38,6 +38,15 @@ module AethorKit
         return string if styles.empty? || !can_display_colors?
 
         super(string, *styles)
+      end
+
+      private
+
+      # @return [Numeric] the room the message column leaves on a terminal; unlimited into a pipe or a file
+      def room
+        return Float::INFINITY unless stdout.tty?
+
+        Thor::Shell::Terminal.terminal_width - STATUS_WIDTH - (2 * (padding + 1))
       end
     end
   end
