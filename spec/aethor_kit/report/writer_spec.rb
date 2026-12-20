@@ -26,6 +26,17 @@ RSpec.describe AethorKit::Report::Writer do
     end
   end
 
+  describe "#status without a width" do
+    subject(:writer) { described_class.new(shell) }
+
+    let(:shell) { RecordingShell.new }
+
+    it "does not wrap into a pipe or a file, but lines up its own line breaks" do
+      writer.status(:warn, "#{'word  ' * 30}end\n  - item", :yellow)
+      expect(shell.lines).to eq(["        warn  #{'word  ' * 30}end\n                - item"])
+    end
+  end
+
   describe "#item" do
     it "writes the lead at the message column of say_status" do
       writer.item("short", lead: "- ")

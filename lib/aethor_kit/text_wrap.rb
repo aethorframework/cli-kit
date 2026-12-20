@@ -28,7 +28,10 @@ module AethorKit
       # @param room [Integer]
       # @return [Array<String>] the lines of each paragraph of +body+ (its own line breaks stay)
       def paragraphs(body, room)
-        body.split("\n", -1).flat_map { |paragraph| indented(paragraph, room) }
+        lines = body.split("\n", -1)
+        return lines if room.infinite?
+
+        lines.flat_map { |paragraph| indented(paragraph, room) }
       end
 
       # A paragraph keeps the indentation it starts with, and a list item (`- `, `* `, `1. `) wraps under its

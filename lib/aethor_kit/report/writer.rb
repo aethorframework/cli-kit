@@ -34,7 +34,7 @@ module AethorKit
       # prints any other in green.
       def status(label, text, color)
         word = shell.set_color(label.to_s.rjust(STATUS_WIDTH), color, :bold)
-        shell.say("#{word}  #{TextWrap.hanging(text, width: columns, indent: INDENT)}\n")
+        shell.say("#{word}  #{TextWrap.hanging(text, width: wrap_width, indent: INDENT)}\n")
       end
 
       # Writes +text+ after +lead+, at +indent+; the lines it wraps onto line up after +lead+.
@@ -88,6 +88,18 @@ module AethorKit
 
       def ink
         @ink ||= Style.on(shell)
+      end
+
+      # The width a status message wraps to: the one given, else the terminal's. Into a pipe or a file it does not
+      # wrap (its lines stay whole, for the tools that read them), though its own line breaks still line up.
+      def wrap_width
+        return @width if @width
+
+        terminal? ? columns : Float::INFINITY
+      end
+
+      def terminal?
+        shell.__send__(:stdout).tty? # Thor keeps the stream of its shells protected
       end
 
       # A pseudo-terminal can report 0 columns; that counts as unknown.

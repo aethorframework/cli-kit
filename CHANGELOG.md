@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-20
+
+### Fixed
+
+- A status message wraps to the terminal only when it is written to one. Into a pipe, a file or a CI log it stays whole, as it was before 0.1.1, so a tool that reads those lines (or a test that compares them) does not depend on a width nobody set; its own line breaks still line up under the message. A width given to `Report::Writer` still wraps to that width.
+
 ## [0.1.1] - 2026-12-20
 
 ### Fixed
