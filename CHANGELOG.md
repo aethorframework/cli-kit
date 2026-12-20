@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-20
+
+### Fixed
+
+- A status message longer than the terminal wraps under itself, in the message column, instead of under the status word: `Cli::Shell#say_status` and `Report::Writer#status` break it to the room that column leaves, keeping its own line breaks (`TextWrap.hanging`). A line keeps the indentation it starts with, and a list item (`- `, `* `, `1. `) wraps under its text, so a message can end with a list of files.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added
