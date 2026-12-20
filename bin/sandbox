@@ -1,0 +1,59 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "shellwords"
+require_relative "../dev/sandbox"
+
+sandbox = Dev::Sandbox.new(root: File.expand_path("..", __dir__))
+
+usage = <<~USAGE
+  Usage: bin/sandbox build [--reset]  build the gem from this checkout and install it in the
+                                      sandbox (--reset removes the installed gems first)
+         bin/sandbox demo             draw the logo, the palette, a report and a spinner with the
+                                      sandbox install
+         bin/sandbox shell            open a shell in the sandbox workspace where `require "aethor_kit"`
+                                      finds the sandbox install; `exit` returns here
+         bin/sandbox pwd              print the sandbox workspace directory
+         bin/sandbox env              print the exports that put the sandbox install first:
+                                      eval "$(bin/sandbox env)"
+         bin/sandbox reset            remove the workspace (the installed gems stay)
+         bin/sandbox clean            remove the whole sandbox
+
+  The sandbox is #{Dev::Sandbox.default_home} (set AETHOR_KIT_SANDBOX to move it).
+  It lives outside the checkout, apart from the gems of this machine.
+
+  Example:
+    bin/sandbox build
+    bin/sandbox demo
+USAGE
+
+begin
+  case ARGV
+  in ["build"]
+    sandbox.build
+  in ["build", "--reset"]
+    sandbox.rebuild
+  in ["demo"]
+    exit(sandbox.demo ? 0 : 1)
+  in ["shell"]
+    directory, env = sandbox.shell
+    warn "sandbox  #{directory} (exit to leave)"
+    exec(env, ENV.fetch("SHELL", "/bin/sh"), chdir: directory)
+  in ["pwd"]
+    puts sandbox.workspace
+  in ["env"]
+    sandbox.env.each { |name, value| puts "export #{name}=#{Shellwords.escape(value)}" }
+  in ["reset"]
+    sandbox.reset
+  in ["clean"]
+    sandbox.clean
+  in ["-h" | "--help"]
+    puts usage
+  else
+    warn usage
+    exit 1
+  end
+rescue Dev::Sandbox::Error => e
+  warn "error  #{e.message}"
+  exit 1
+end

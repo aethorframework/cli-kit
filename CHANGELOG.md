@@ -1,0 +1,10 @@
+## [Unreleased]
+
+## [0.1.0] - 2026-12-20
+
+### Added
+
+- Extracted from aethor: palette, style, logo, spinners, report writer and Thor help renderer.
+- The title beside the logo is one line, the wordmark and the version (`A E T H O R · 0.1.0`), and the pointer to the site (`logo.more`) stands on the last row of the mark when it fits.
+- The detail help of `AethorKit::Cli::HelpRenderer` takes the styling of the brand where the shell shows color: the titles in violet, the examples and the options in bold and the option descriptions in grey. Without color the text is unchanged.
+- The option tables of `AethorKit::Cli::HelpRenderer` list each option as it is typed (`-v, --verbose`, `--profile NAME`, `--no-follow` for a switch on by default), with its default only when it takes a value and the values it accepts as `(one of: ...)`.

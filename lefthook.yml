@@ -1,0 +1,27 @@
+# Install the hooks once with `bundle exec lefthook install`.
+pre-commit:
+  parallel: true
+  commands:
+    rubocop:
+      glob: "**/*.rb"
+      run: bundle exec rubocop {staged_files}
+
+    reek:
+      glob: "**/*.rb"
+      run: bundle exec reek {staged_files}
+
+    forbidden-terms:
+      glob: "{**/*.md,spec/**/*,.github/**/*,lib/**/*}"
+      run: bundle exec rspec spec/package/forbidden_terms_spec.rb
+
+pre-push:
+  parallel: false
+  commands:
+    tests:
+      run: bundle exec rspec --fail-fast
+
+    rubocop:
+      run: bundle exec rubocop
+
+    reek:
+      run: bundle exec reek lib spec
