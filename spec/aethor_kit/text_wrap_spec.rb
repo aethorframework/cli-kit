@@ -14,6 +14,10 @@ RSpec.describe AethorKit::TextWrap do
       expect(hang("one two three four five six")).to eq("one two three four\n    five six")
     end
 
+    it "keeps the spacing of a line that fits" do
+      expect(hang("Workspace     4 images", width: 40)).to eq("Workspace     4 images")
+    end
+
     it "keeps the indentation a paragraph starts with" do
       expect(hang("intro\n  - one")).to eq("intro\n      - one")
     end

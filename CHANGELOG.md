@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-24
+
+### Fixed
+
+- A status message that fits in the room keeps its spacing. Since 0.1.1 the wrap split every message on whitespace and joined it back with single spaces, so a message that lines its own columns up (`Workspace     4 images`) lost the padding even when it was not wrapped.
+
 ## [0.1.2] - 2026-12-20
 
 ### Fixed
