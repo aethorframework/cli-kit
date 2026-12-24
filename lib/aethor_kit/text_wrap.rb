@@ -52,6 +52,8 @@ module AethorKit
       # @return [Array<String>]
       def words(text, width:)
         source = text.to_s
+        return [source] if source.length <= width
+
         tokens = source.split(/\s+/)
         return [source] if tokens.empty?
 
