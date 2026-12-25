@@ -8,14 +8,15 @@ Gem::Specification.new do |spec|
   spec.authors = ["Aethor Framework"]
   spec.email = ["dev@aethorframework.org"]
 
-  spec.summary = "The terminal identity of the Aethor tools: palette, logo, status column and spinners."
+  spec.summary = "Terminal identity of the Aethor command line tools."
   spec.description = <<~DESC.tr("\n", " ").strip
-    Shared terminal styling and behavior for the Aethor command line tools.
+    Palette, logo, status lines, spinners and help layout shared by the Aethor command line tools.
   DESC
   spec.homepage = "https://aethorframework.org/"
   spec.license = "Apache-2.0"
   spec.required_ruby_version = ">= 4.0"
 
+  # What ships: the code, and the documents Apache-2.0 asks to distribute.
   spec.files = Dir["lib/**/*"] + %w[CHANGELOG.md LICENSE.txt NOTICE README.md TRADEMARKS.md]
   spec.require_paths = ["lib"]
 
@@ -25,5 +26,6 @@ Gem::Specification.new do |spec|
   spec.metadata["bug_tracker_uri"] = "https://github.com/aethorframework/cli-kit/issues"
   spec.metadata["rubygems_mfa_required"] = "true"
 
+  # Runtime dependencies: the spinners. Thor is optional (`require "aethor_kit/thor"`).
   spec.add_dependency "tty-spinner", "~> 0.9"
 end
