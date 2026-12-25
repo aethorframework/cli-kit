@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-24
+
+### Fixed
+
+- `TRADEMARKS.md`, which ships in the gem, and `CLA.md` name this project, `aethor-cli-kit`, instead of `aethor`.
+
 ## [0.1.3] - 2026-12-24
 
 ### Fixed

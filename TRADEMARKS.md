@@ -9,7 +9,7 @@ The source code of this project is licensed under the [Apache License 2.0](LICEN
 - State the facts about the software: "works with Aethor", "built on Aethor Framework", "a module for Aethor".
 - Link to this project or to <https://aethorframework.org/>.
 - Refer to the project by name in articles, talks, documentation, issues and discussions.
-- Distribute unmodified copies of the gem under its published name (`aethor`).
+- Distribute unmodified copies of the gem under its published name (`aethor-cli-kit`).
 - Name a repository, package or tool in a way that makes the relationship clear and does not suggest endorsement (for example `aethor-module-foo`, "an unofficial Aethor module").
 
 ## What you may not do without written permission
