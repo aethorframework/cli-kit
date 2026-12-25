@@ -4,7 +4,7 @@
 bundle install
 bundle exec rspec
 bundle exec rubocop
-bundle exec reek lib spec        # with paths: without them it checks nothing
+bundle exec reek .               # with a path: without one it checks nothing
 ```
 
 RSpec, RuboCop and Reek pass with zero failures and offenses before a change is done. RuboCop and Reek

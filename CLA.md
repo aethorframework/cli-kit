@@ -1,6 +1,6 @@
 # Contributor License Agreement
 
-This agreement is between you ("You") and Aethor Framework ("Aethor"). It applies to every Contribution You submit to `aethor` (the "Project"). You accept it by commenting `I have read the CLA and I agree to it` on your first pull request, or by any other method Aethor makes available for that purpose.
+This agreement is between you ("You") and Aethor Framework ("Aethor"). It applies to every Contribution You submit to `aethor-cli-kit` (the "Project"). You accept it by commenting `I have read the CLA and I agree to it` on your first pull request, or by any other method Aethor makes available for that purpose.
 
 "Contribution" means any code, documentation, template or other material that You intentionally submit to the Project, in any form, including patches, pull requests, issues and comments that contain such material. "Submit" means any communication sent to the Project or its maintainers for inclusion in it.
 

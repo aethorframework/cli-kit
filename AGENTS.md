@@ -8,7 +8,7 @@ logo, report writer, spinners and the Thor help. This file is the index; the det
 ```bash
 bundle exec rspec
 bundle exec rubocop
-bundle exec reek lib spec         # with paths: without them it checks nothing
+bundle exec reek .                # with a path: without one it checks nothing
 gem build aethor-cli-kit.gemspec
 bin/sandbox build                 # install the gem from this checkout in the sandbox; then `demo` or `shell`
 bin/bump patch                    # X.Y.Z|patch|minor|major: version, changelog, lockfile
